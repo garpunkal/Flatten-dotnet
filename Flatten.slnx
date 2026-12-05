@@ -2,4 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/Flatten/Flatten.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Flatten.Tests/Flatten.Tests.csproj" />
+  </Folder>
 </Solution>
