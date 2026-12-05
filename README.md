@@ -34,7 +34,7 @@ Behaviour:
 
 ```json
 {
-  "FileExtensionsToBeRemoved": "txt,nfo,jpg,png"
+  "FileExtensionsToBeRemoved": "txt,nfo,jpg,png,bmp,md,doc,docx,jpeg,gif,exe,srt"
 }
 ```
 
