@@ -18,6 +18,8 @@ public sealed record FlattenResult(int Moved, int Removed, int DirectoriesRemove
 
 public sealed class Flattener(FlattenOptions options, Action<string, LogKind> log)
 {
+    public const string DefaultExtensionsToRemove = "txt,nfo,jpg,png,bmp,md,doc,docx,jpeg,gif,exe,srt";
+
     public static IReadOnlySet<string> ParseExtensions(string? list) =>
         (list ?? "")
             .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
@@ -44,6 +46,9 @@ public sealed class Flattener(FlattenOptions options, Action<string, LogKind> lo
         {
             foreach (var file in SafeFiles(dir))
             {
+                if (isRoot && file.Extension.Equals(".exe", StringComparison.OrdinalIgnoreCase))
+                    continue;
+
                 if (IsRemovable(file))
                 {
                     remove.Add(file);

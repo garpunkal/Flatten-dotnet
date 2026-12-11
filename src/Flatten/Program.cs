@@ -10,7 +10,7 @@ into <path>, then removes the emptied folders.
 Options:
   -n, --dry-run        Show what would happen without changing anything
   -c, --confirm        Ask for confirmation before making changes
-  -e, --ext <list>     Comma-separated extensions to delete (overrides appsettings.json)
+  -e, --ext <list>     Comma-separated extensions to delete (overrides default / appsettings.json)
   -r, --recycle        Send deleted files to the Recycle Bin instead of deleting them (Windows only)
   -h, --help           Show this help
 """;
@@ -49,7 +49,7 @@ var config = new ConfigurationBuilder()
     .AddJsonFile("appsettings.json", optional: true, reloadOnChange: false)
     .Build();
 
-var extensions = Flattener.ParseExtensions(extOverride ?? config["FileExtensionsToBeRemoved"]);
+var extensions = Flattener.ParseExtensions(extOverride ?? config["FileExtensionsToBeRemoved"] ?? Flattener.DefaultExtensionsToRemove);
 var flattener = new Flattener(new FlattenOptions(root, extensions, dryRun, recycle), Log);
 var plan = flattener.CreatePlan();
 

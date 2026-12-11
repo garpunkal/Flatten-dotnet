@@ -59,6 +59,25 @@ public sealed class FlattenerTests : IDisposable
     }
 
     [Fact]
+    public void KeepsRootExeFiles_WhileRemovingSubfolderExesWithDefaultExtensions()
+    {
+        Touch("Flatten.exe");
+        Touch("Media.exe");
+        Touch("a/CodecSetup.exe");
+        Touch("a/readme.nfo");
+        Touch("a/movie.mkv");
+
+        var r = Run(Flattener.DefaultExtensionsToRemove);
+
+        Assert.Equal(2, r.Removed);
+        Assert.Equal(1, r.Moved);
+        Assert.True(File.Exists(Path.Combine(_root.FullName, "Flatten.exe")));
+        Assert.True(File.Exists(Path.Combine(_root.FullName, "Media.exe")));
+        Assert.True(File.Exists(Path.Combine(_root.FullName, "movie.mkv")));
+        Assert.False(File.Exists(Path.Combine(_root.FullName, "CodecSetup.exe")));
+    }
+
+    [Fact]
     public void DryRunChangesNothing()
     {
         Touch("a/one.mp4");
